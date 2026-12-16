@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scam Shield — Awareness Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/learn.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<body>
+<div id="packetLayer"></div>
+
+
+<!-- =========================
+     SCAM SHIELD BOOT SCREEN
+========================= -->
+
+<div id="bootScreen">
+
+    <div class="boot-container">
+
+        <div class="shield-icon">🛡️</div>
+
+        <h1>SCAM SHIELD</h1>
+
+        <p class="boot-subtitle">
+            AI CYBER DEFENSE SYSTEM
+        </p>
+
+        <div class="boot-log" id="bootLog">
+
+            <div>Initializing AI Engine...</div>
+
+        </div>
+
+        <div class="boot-progress">
+
+            <div class="boot-progress-fill" id="bootProgress"></div>
+
+        </div>
+
+        <div class="boot-percent" id="bootPercent">
+            0%
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     USER AUTH SCREEN
+========================= -->
+
+<div id="loginScreen" class="hidden">
+
+    <div class="loginBox">
+
+        <div class="loginShield">🛡</div>
+
+        <h2>IDENTITY VERIFICATION</h2>
+
+        <p>
+            Enter your name to access
+            <br>
+            Scam Shield AI
+        </p>
+
+        <input
+            id="userName"
+            type="text"
+            placeholder="Enter your name (e.g. Ayush)"
+            autocomplete="off"
+        >
+
+        <button id="enterSystem">
+            ACCESS SYSTEM
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="grid-backdrop"></div>
+<!-- Cyber Blueprint Background -->
+<div class="cyber-blueprint">
+
+    <div class="circuit circuit1"></div>
+    <div class="circuit circuit2"></div>
+    <div class="circuit circuit3"></div>
+
+    <div class="cyber-label label1">PHISHING</div>
+    <div class="cyber-label label2">DATABASE</div>
+    <div class="cyber-label label3">OTP FRAUD</div>
+    <div class="cyber-label label4">SOCIAL ENGINEERING</div>
+
+</div>
+<div class="scanline"></div>
+<!-- Inlined cyber-background.svg as Data URI -->
+<img src="assets/images/cyber-background.svg" class="circuit-bg">
+
+<!-- CYBER HUD -->
+<div class="cyber-hud">
+
+    <div class="hud-box phishing">
+        <h4>PHISHING</h4>
+        <span>ACTIVE</span>
+    </div>
+
+    <div class="hud-box otp">
+        <h4>OTP FRAUD</h4>
+        <span>******</span>
+    </div>
+
+    <div class="hud-box database">
+        <h4>DATABASE</h4>
+        <span>SECURE</span>
+    </div>
+
+    <div class="hud-box firewall">
+        <h4>FIREWALL</h4>
+        <span>ONLINE</span>
+    </div>
+
+    <div class="hud-box bank">
+        <h4>BANK SERVER</h4>
+        <span>MONITORING</span>
+    </div>
+
+</div>
+
+<div class="hud">
+  <div class="hud-wrap soc-header-shell">
+    <div class="soc-header-left">
+      <div class="soc-logo-lockup glass-panel">
+        <div class="soc-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00F5FF"/>
+                <stop offset="100%" stop-color="#6A7CFF"/>
+              </linearGradient>
+            </defs>
+            <path d="M42 8 66 16v19c0 18-10.6 30.8-24 39-13.4-8.2-24-21-24-39V16L42 8Z" fill="none" stroke="url(#shieldGrad)" stroke-width="3.4"/>
+            <path d="M42 22c8 0 14 6.2 14 14.2 0 11.4-14 19.9-14 19.9S28 47.6 28 36.2C28 28.2 34 22 42 22Z" fill="rgba(0,245,255,.08)" stroke="rgba(0,245,255,.7)" stroke-width="2"/>
+            <path d="M42 30v12M36 38h12" stroke="#00FFC8" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="soc-logo-title">SCAM SHIELD AI</div>
+          <div class="soc-logo-sub">CYBER DEFENSE COMMAND CENTER</div>
+        </div>
+      </div>
+
+      <div class="soc-status-strip">
+        <div class="soc-status-card glass-panel">
+          <span class="status-dot secure"></span>
+          <div>
+            <small>System Status</small>
+            <b>Secure</b>
+          </div>
+        </div>
+        <div class="soc-status-card glass-panel">
+          <span class="status-dot online"></span>
+          <div>
+            <small>AI Engine</small>
+            <b>Online</b>
+          </div>
+        </div>
+        <div class="soc-status-card glass-panel danger">
+          <span class="status-dot danger"></span>
+          <div>
+            <small>Threat Level</small>
+            <b>High</b>
+          </div>
+        </div>
+        <div class="soc-status-card glass-panel">
+          <span class="status-dot secure"></span>
+          <div>
+            <small>Network</small>
+            <b>Protected</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="soc-header-right">
+      <div class="soc-clock-card glass-panel">
+        <strong id="liveClock">00:00:00</strong>
+        <span id="liveDate">00 MMM 0000</span>
+      </div>
+
+      <div class="soc-wave-card glass-panel" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span>
+      </div>
+
+      <div class="soc-agent-chip glass-panel">
+        <div class="soc-agent-avatar"></div>
+        <div class="soc-agent-copy">
+          <small>Cyber Agent</small>
+          <b><span id="hudLevelName" data-bind="levelName">Beginner</span> · Level <span id="hudLevel">1</span></b>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="soc-shell">
+    <aside class="soc-sidebar glass-panel">
+      <div class="soc-sidebar-panel">
+        <button class="soc-nav-item active" type="button">
+          <span class="nav-ic">⌘</span>
+          <span class="nav-copy"><strong>Dashboard</strong><small>Command view</small></span>
+        </button>
+        <button class="soc-nav-item" type="button">
+          <span class="nav-ic">◈</span>
+          <span class="nav-copy"><strong>Assessment</strong><small>Threat posture</small></span>
+        </button>
+        <button class="soc-nav-item" type="button" id="missionJumpBtn">
+          <span class="nav-ic">◎</span>
+          <span class="nav-copy"><strong>Scam Missions</strong><small>Scenario training</small></span>
+        </button>
+        <a class="soc-nav-item" href="pages/analyze.html"><span class="nav-ic">⌕</span><span class="nav-copy"><strong>Analyze</strong><small>Check a message, link, email</small></span></a>
+        <a class="soc-nav-item" href="pages/history.html"><span class="nav-ic">≣</span><span class="nav-copy"><strong>History</strong><small>Previous analyses</small></span></a>
+        <a class="soc-nav-item" href="pages/learn.html"><span class="nav-ic">✎</span><span class="nav-copy"><strong>Learn</strong><small>Scam guide</small></span></a>
+        <a class="soc-nav-item" href="pages/help.html"><span class="nav-ic">?</span><span class="nav-copy"><strong>Help &amp; Safety</strong><small>What to do if scammed</small></span></a>
+        <button class="soc-nav-item hud-btn" id="btnLeaderboard" type="button">
+          <span class="nav-ic">▦</span>
+          <span class="nav-copy"><strong>Leaderboard</strong><small>Rankings & scores</small></span>
+        </button>
+        <button class="soc-nav-item hud-btn" id="btnBadges" type="button">
+          <span class="nav-ic">✦</span>
+          <span class="nav-copy"><strong>Badges</strong><small>Earned milestones</small></span>
+        </button>
+        <button class="soc-nav-item hud-btn" id="btnAch" type="button">
+          <span class="nav-ic">▣</span>
+          <span class="nav-copy"><strong>Achievements</strong><small>Mission records</small></span>
+        </button>
+        <button class="soc-nav-item hud-btn" id="btnDaily" type="button">
+          <span class="nav-ic">◌</span>
+          <span class="nav-copy"><strong>Daily</strong><small>Reward claim</small></span>
+        </button>
+        <button class="soc-nav-item" id="certLaunchBtn" type="button">
+          <span class="nav-ic">⬢</span>
+          <span class="nav-copy"><strong>Certificate</strong><small>Mission completion pass</small></span>
+        </button>
+        <button class="soc-nav-item hud-btn" id="btnReset" type="button">
+          <span class="nav-ic">↺</span>
+          <span class="nav-copy"><strong>Reset</strong><small>Reset progress</small></span>
+        </button>
+      </div>
+
+      <div class="soc-assistant-panel glass-panel">
+        <div class="assistant-head">
+          <span>AI Assistant</span>
+          <small>ONLINE</small>
+        </div>
+        <div class="assistant-core">
+          <div class="assistant-orb"></div>
+        </div>
+        <div class="assistant-copy">
+          <strong>Hello Agent</strong>
+          <p>Real-time scam defense assistant. Route into mission training, reports, and cyber awareness drills.</p>
+          <a class="assistant-link" href="#grid">TALK TO AI</a>
+        </div>
+      </div>
+
+      <div class="soc-sidebar-footer">
+        <span>Scam Shield AI v2.0</span>
+        <button id="muteBtn" title="Toggle sound">🔊</button>
+      </div>
+    </aside>
+
+    <main class="soc-main">
+      <div class="soc-kpi-row">
+        <div class="soc-kpi-card glass-panel gold">
+          <div class="kpi-icon">⦿</div>
+          <div>
+            <span>Total Coins</span>
+            <b id="hudCoins">9999</b>
+          </div>
+        </div>
+        <div class="soc-kpi-card glass-panel cyan xp-card">
+          <div class="kpi-icon">⬡</div>
+          <div>
+            <span>Total XP</span>
+            <div class="xp-readout"><b id="hudXp">0</b><em>XP</em></div>
+            <span class="xp-track"><i id="hudXpBar"></i></span>
+          </div>
+        </div>
+        <div class="soc-kpi-card glass-panel danger mission-card">
+          <div class="kpi-icon">◉</div>
+          <div>
+            <span>Mission Completed</span>
+            <b><span data-bind="missionsDone">0</span>/<span data-bind="missionsTotal">12</span></b>
+          </div>
+        </div>
+        <div class="soc-kpi-card glass-panel violet">
+          <div class="kpi-icon">⌬</div>
+          <div>
+            <span>Threat IQ</span>
+            <b id="hudIq">50</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="soc-center-grid">
+        <section class="soc-threat-panel glass-panel">
+          <div class="soc-panel-head">
+            <div>
+              <h2>LIVE CYBER THREAT MAP</h2>
+              <p>REAL-TIME GLOBAL ACTIVITY</p>
+            </div>
+            <div class="soc-live-pill">LIVE</div>
+          </div>
+
+          <div class="soc-threat-body">
+            <div class="soc-threat-meta">
+              <div class="meta-stat glass-panel subtle">
+                <span>Attacks Detected</span>
+                <b>12,450</b>
+                <small>+23.5% vs yesterday</small>
+                <div class="mini-sparkline red"></div>
+              </div>
+              <div class="meta-stat glass-panel subtle">
+                <span>Countries Affected</span>
+                <b>68</b>
+                <small>+12 vs yesterday</small>
+                <div class="mini-sparkline blue"></div>
+              </div>
+              <div class="map-legend-row">
+                <span><i class="legend-node attack"></i>Attack Origin</span>
+                <span><i class="legend-node target"></i>Attack Target</span>
+                <span><i class="legend-node secure"></i>Secure Node</span>
+                <span><i class="legend-node self"></i>You</span>
+              </div>
+            </div>
+
+            <div class="soc-map-stage">
+              <div class="map-ring ring-a"></div>
+              <div class="map-ring ring-b"></div>
+              <div class="map-ring ring-c"></div>
+              <div class="map-scan-beam"></div>
+              <svg class="soc-world-map" viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="continentGlow" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00F5FF" stop-opacity=".95"/>
+                    <stop offset="100%" stop-color="#2C8CFF" stop-opacity=".4"/>
+                  </linearGradient>
+                  <linearGradient id="routeHot" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FF4D5E"/>
+                    <stop offset="100%" stop-color="#FF8792"/>
+                  </linearGradient>
+                  <linearGradient id="routeSafe" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00D9FF"/>
+                    <stop offset="100%" stop-color="#00FFC8"/>
+                  </linearGradient>
+                  <filter id="mapGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <g class="map-latlong" opacity=".22">
+                  <path d="M80 126H910"/><path d="M40 186H940"/><path d="M20 260H960"/><path d="M40 334H940"/><path d="M80 398H910"/>
+                  <path d="M160 60V452"/><path d="M300 42V470"/><path d="M490 24V488"/><path d="M670 42V470"/><path d="M820 60V452"/>
+                </g>
+
+                <g filter="url(#mapGlow)">
+                  <path class="continent" d="M114 165l34-30 45-12 23 4 28 28 8 35-18 17-8 27-28 10-18-10-15 18-27 8-13-17-34-3-10-19 14-35 10-21z"/>
+                  <path class="continent" d="M222 309l25 18 26 41 10 45-17 40-20 10-17-26-6-41-13-32 12-55z"/>
+                  <path class="continent" d="M413 155l24-16 58 3 29 14 17 24-6 23-24 19-23 4-21 21-37-3-10-18-24-8-4-23 21-17z"/>
+                  <path class="continent" d="M454 233l44 17 34 29 25 46-13 59-35 32-38 9-22-32-1-38-16-31-8-42 11-49z"/>
+                  <path class="continent" d="M564 166l42-14 77-4 83 22 61 44 18 33-25 17-45-4-25 11-17 35-38 22-17 34-26 4-24-25-24 11-37-17 4-38 25-29-8-20-35-14-6-23 20-18z"/>
+                  <path class="continent" d="M796 344l32 5 37 22 22 31-13 25-29 10-33-5-27-18-16-25 5-27z"/>
+                  <path class="continent faint" d="M862 126l22-5 18 12-8 20-21 5-17-12 6-20z"/>
+                </g>
+
+                <g class="route-set" filter="url(#mapGlow)">
+                  <path class="route hot" d="M162 214C275 183 362 156 478 193S708 253 815 227"/>
+                  <path class="route hot alt" d="M240 350C312 288 404 246 486 247s169 60 254 122"/>
+                  <path class="route safe" d="M602 218C652 225 705 246 754 283s78 79 111 122"/>
+                  <path class="route safe alt" d="M486 247C563 240 637 226 702 196s108-54 140-86"/>
+                  <path class="route hot alt2" d="M173 208C207 245 214 308 242 351"/>
+                  <path class="route safe alt2" d="M490 247C483 285 475 324 498 389"/>
+                </g>
+
+                <g class="node-layer" filter="url(#mapGlow)">
+                  <g class="node attack-node pulse-node" transform="translate(166 210)"><circle r="9"/><circle class="halo" r="18"/></g>
+                  <g class="node attack-node pulse-node delay-2" transform="translate(486 246)"><circle r="9"/><circle class="halo" r="18"/></g>
+                  <g class="node attack-node pulse-node delay-4" transform="translate(813 226)"><circle r="9"/><circle class="halo" r="18"/></g>
+                  <g class="node attack-node pulse-node delay-1" transform="translate(242 351)"><circle r="8"/><circle class="halo" r="16"/></g>
+                  <g class="node secure-node pulse-node delay-3" transform="translate(705 197)"><circle r="8"/><circle class="halo" r="16"/></g>
+                  <g class="node secure-node pulse-node delay-5" transform="translate(754 285)"><circle r="8"/><circle class="halo" r="16"/></g>
+                  <g class="node secure-node pulse-node" transform="translate(497 390)"><circle r="8"/><circle class="halo" r="16"/></g>
+                  <g class="node self-node pulse-node delay-2" transform="translate(861 404)"><circle r="9"/><circle class="halo" r="18"/></g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="soc-threat-types">
+              <div class="type-item">
+                <div><span>Phishing</span><b>32%</b></div>
+                <i style="--fill:32%"></i>
+              </div>
+              <div class="type-item">
+                <div><span>Smishing</span><b>26%</b></div>
+                <i style="--fill:26%"></i>
+              </div>
+              <div class="type-item">
+                <div><span>UPI Fraud</span><b>18%</b></div>
+                <i style="--fill:18%"></i>
+              </div>
+              <div class="type-item">
+                <div><span>Fake Calls</span><b>14%</b></div>
+                <i style="--fill:14%"></i>
+              </div>
+              <div class="type-item">
+                <div><span>Malware</span><b>10%</b></div>
+                <i style="--fill:10%"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="soc-panel-foot">
+            <div class="soc-map-tags">
+              <span><i class="legend-node attack"></i>Attack Origin</span>
+              <span><i class="legend-node target"></i>Attack Target</span>
+              <span><i class="legend-node secure"></i>Secure Node</span>
+              <span><i class="legend-node self"></i>You</span>
+            </div>
+            <button class="soc-ghost-btn" type="button">VIEW FULL MAP</button>
+          </div>
+        </section>
+
+        <aside class="soc-right-rail">
+          <div class="soc-widget glass-panel profile-widget">
+            <div class="widget-head">
+              <h3>Agent Profile</h3>
+              <span class="mini-tag">L<span data-bind="level">1</span></span>
+            </div>
+            <div class="profile-avatar-wrap" data-ring="level" style="--pct:.22">
+              <div class="profile-avatar-core"></div>
+            </div>
+            <div class="profile-name">CYBER AGENT</div>
+            <div class="profile-meta"><span data-bind="levelName">Beginner</span> · <span data-bind="coins">9999</span> resource credits</div>
+            <div class="profile-bar"><i></i></div>
+            <div class="profile-grid">
+              <div class="hud-ring" data-ring="iq" style="--pct:.5"><span data-bind="iq">50</span><small>Threat IQ</small></div>
+              <div class="hud-ring trust" style="--pct:.92"><span>92</span><small>Trust Score</small></div>
+            </div>
+          </div>
+
+          <div class="soc-widget glass-panel scanner-widget">
+            <div class="widget-head">
+              <h3>AI Scam Scanner</h3>
+              <span class="mini-live">REAL-TIME</span>
+            </div>
+            <div class="scanner-radar">
+              <div class="scanner-ring ring1"></div>
+              <div class="scanner-ring ring2"></div>
+              <div class="scanner-ring ring3"></div>
+              <div class="scanner-sweep"></div>
+              <div class="scanner-dot"></div>
+            </div>
+            <div class="scanner-copy">
+              <strong>SCANNING…</strong>
+              <ul>
+                <li>Phone Numbers</li>
+                <li>UPI Requests</li>
+                <li>Links &amp; URLs</li>
+                <li>Messages</li>
+                <li>Emails</li>
+                <li>Documents</li>
+              </ul>
+            </div>
+            <div class="scanner-status">STATUS: <b>SECURE</b></div>
+          </div>
+
+          <div class="soc-widget glass-panel alerts-widget">
+            <div class="widget-head">
+              <h3>Recent Alerts</h3>
+              <span class="mini-link">VIEW ALL</span>
+            </div>
+            <div class="alert-item red"><span>+91 98765 43210</span><small>Suspicious call detected · 2m ago</small></div>
+            <div class="alert-item amber"><span>Fake UPI Request</span><small>Amount: ₹8,999 · 3m ago</small></div>
+            <div class="alert-item red"><span>Phishing Link Detected</span><small>risk-free-offer.com · 5m ago</small></div>
+            <div class="alert-item cyan"><span>Malicious APK Blocked</span><small>package: com.offer.win · 7m ago</small></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-head mission-head">
+        <div>
+          <h2>SCAM MISSIONS</h2>
+          <p>Choose your training</p>
+        </div>
+        <div class="mission-head-link">VIEW ALL MISSIONS</div>
+      </div>
+
+      <div class="scam-grid" id="grid"><!-- cards injected by JS --></div>
+
+      <div class="progress-strip glass-panel">
+        <span class="pct" id="progressLabel">0 / 12 scenarios completed</span>
+        <div class="bar-outer"><div class="bar-inner" id="progressBar"></div></div>
+        <span class="pct" id="progressPct">0%</span>
+      </div>
+
+      <div class="soc-threat-feed glass-panel">
+        <span>LIVE THREAT FEED</span>
+        <marquee behavior="scroll" direction="left" scrollamount="5">Fake UPI QR detected in Mumbai · Phishing link detected in SMS · Fake call center active in Delhi · Malicious APK spreading · Job scam lure intercepted</marquee>
+      </div>
+
+      <div class="footnote glass-panel">
+        <span class="shield">🛡️</span>
+        <span>This is an educational simulator built to train your instincts against real scams. Nothing here sends real messages, real calls, or collects real OTPs or money. If you face a real scam, disconnect, do not click, and report it at <b>cybercrime.gov.in</b> or call <b>1930</b>.<br><br>Designed &amp; Developed by <b>Aayush Singh</b> and <b>Gayatri</b>.</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="pip"></span><span id="toastText">Coming up next…</span></div>
+
+<!-- ============ MAIN SIMULATION / QUIZ / REPORT OVERLAY ============ -->
+<div class="overlay" id="simOverlay">
+  <div class="overlay-panel">
+    <div class="overlay-head">
+      <div>
+        <div class="oh-title"><span id="simHeadIcon">💬</span> <span id="simHeadTitle">Scenario</span></div>
+        <div class="oh-sub" id="simHeadSub">SIMULATION MODE</div>
+      </div>
+      <button class="overlay-close" id="simClose">✕</button>
+    </div>
+    <div class="overlay-body" id="simBody"></div>
+  </div>
+</div>
+
+<!-- AI VOICE CALL MODULE -->
+<div id="aiCallOverlay" class="call-overlay">
+  <!-- Incoming Screen -->
+  <div id="aiCallIncoming" class="call-incoming">
+    <div class="caller-info">
+      <div class="caller-label">Incoming Call</div>
+      <div class="caller-name">Unknown Number</div>
+      <div class="caller-label" style="color:var(--orange)">Likely Spam</div>
+    </div>
+    <div class="call-actions">
+      <div>
+        <button class="call-btn reject" id="aiCallReject">✕</button>
+        <div class="call-btn-label">Decline</div>
+      </div>
+      <div>
+        <button class="call-btn accept" id="aiCallAccept">📞</button>
+        <div class="call-btn-label">Accept</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Call Screen -->
+  <div id="aiCallActive" class="call-active">
+    <div class="caller-info">
+      <div class="caller-name">TRAI Officer</div>
+      <div id="aiCallTimer" class="call-timer">00:00</div>
+    </div>
+
+    <div class="waveform-container" id="aiWaveform">
+      <!-- Wave bars will be injected here -->
+    </div>
+
+    <div class="subtitles-area">
+      <div id="aiSubtitleText" class="subtitle-text">Listening...</div>
+    </div>
+
+    <div class="active-call-tools">
+      <div class="tool-btn">
+        <div class="tool-icon">🔇</div>
+        <div class="tool-label">Mute</div>
+      </div>
+      <div class="tool-btn active">
+        <div class="tool-icon">🎙️</div>
+        <div class="tool-label">Mic On</div>
+      </div>
+      <div class="tool-btn">
+        <div class="tool-icon">🔈</div>
+        <div class="tool-label">Speaker</div>
+      </div>
+      <div class="tool-btn">
+        <div class="tool-icon">➕</div>
+        <div class="tool-label">Add Call</div>
+      </div>
+      <div class="tool-btn hangup" id="aiCallHangup">
+        <div class="tool-icon">📞</div>
+        <div class="tool-label">End</div>
+      </div>
+      <div class="tool-btn">
+        <div class="tool-icon">⌨️</div>
+        <div class="tool-label">Keypad</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI Call Report -->
+<div id="aiCallReport" class="call-report">
+  <div class="report-header">
+    <div class="report-title">AI SCAM ANALYSIS</div>
+    <div class="oh-sub">REAL-TIME VOICE SIMULATION REPORT</div>
+  </div>
+
+  <div class="report-section">
+    <h4>🚩 Red Flags Detected</h4>
+    <ul class="report-list" id="aiReportRedFlags">
+      <li>Artificial urgency (2-hour disconnection threat)</li>
+      <li>Impersonation of government authority (TRAI)</li>
+      <li>Legal threats (Cyber Law Section 66D)</li>
+      <li>Pressure to stay on the line</li>
+    </ul>
+  </div>
+
+  <div class="report-section">
+    <h4>❌ Mistakes Made</h4>
+    <ul class="report-list" id="aiReportMistakes">
+      <li>Stayed on the call too long</li>
+      <li>Shared personal information</li>
+    </ul>
+  </div>
+
+  <div class="report-section">
+    <h4>✅ Correct Actions</h4>
+    <ul class="report-list" id="aiReportCorrect">
+      <li>Questioned the officer's identity</li>
+      <li>Refused to provide bank details</li>
+    </ul>
+  </div>
+
+  <div class="report-section">
+    <div class="report-stats-grid">
+      <div class="report-stat-card">
+        <span class="report-stat-val" id="aiReportIq">0</span>
+        <span class="report-stat-label">Scam IQ</span>
+      </div>
+      <div class="report-stat-card">
+        <span class="report-stat-val" id="aiReportXp">0</span>
+        <span class="report-stat-label">XP Gained</span>
+      </div>
+      <div class="report-stat-card">
+        <span class="report-stat-val" id="aiReportCoins">0</span>
+        <span class="report-stat-label">Coins</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="sim-next-btn" id="aiReportClose">Back to Dashboard</button>
+</div>
+
+<div id="waSimRoot">
+
+  <!-- LOCKSCREEN -->
+  <div class="waSim-screen waSim-visible" id="waSimLock">
+    <div class="waSim-statusbar">
+      <span>09:41</span>
+      <span class="waSim-sb-right"><span>📶</span><span>📡</span><span>🔋 78%</span></span>
+    </div>
+    <div class="waSim-lock-clock">
+      <div class="waSim-lock-time">09:41</div>
+      <div class="waSim-lock-date">Wednesday</div>
+    </div>
+    <div class="waSim-swipe-wrap">
+      <div class="waSim-swipe-chevron">⌃</div>
+      <div class="waSim-swipe-text">SWIPE UP TO UNLOCK</div>
+    </div>
+
+    <!-- WHATSAPP NOTIFICATION -->
+    <div class="waSim-notif" id="waSimNotif">
+      <div class="waSim-notif-icon">💬</div>
+      <div class="waSim-notif-body">
+        <div class="waSim-notif-top"><span class="waSim-notif-app">WhatsApp</span><span>now</span></div>
+        <div class="waSim-notif-title">1 New Message</div>
+        <div class="waSim-notif-sender">SBI Support</div>
+        <div class="waSim-notif-text">Your account will be blocked in 2 hours</div>
+      </div>
+    </div>
+
+    <!-- UNLOCK BOUNCE ICON -->
+    <div class="waSim-unlock-icon" id="waSimUnlockIcon">💬</div>
+  </div>
+
+  <!-- WHATSAPP INTERFACE -->
+  <div class="waSim-screen" id="waSimApp">
+    <div class="waSim-statusbar">
+      <span>09:41</span>
+      <span class="waSim-sb-right"><span>📶</span><span>📡</span><span>🔋 78%</span></span>
+    </div>
+    <div class="waSim-wa-header">
+      <div class="waSim-wa-back">←</div>
+      <div class="waSim-wa-avatar">🏦</div>
+      <div class="waSim-wa-id">
+        <div class="waSim-wa-name">SBI Support</div>
+        <div class="waSim-wa-status">online</div>
+      </div>
+      <div class="waSim-wa-icons"><span>📞</span><span>🎥</span><span>⋮</span></div>
+    </div>
+    <div class="waSim-wa-body">
+      <div class="waSimChat-scroll" id="waSimChatScroll"></div>
+      <div class="waSimChat-warnpop" id="waSimChatWarn">
+        <div id="waSimChatWarnText"></div>
+        <button class="waSimChat-warnclose" id="waSimChatWarnClose">Got it, continue</button>
+      </div>
+    </div>
+    <button class="waSim-close-btn" id="waSimCloseBtn">✖ Close Simulator</button>
+  </div>
+
+  <!-- ============================================================
+       PHASE 4 — POST-CONVERSATION CYBER IQ TEST
+       ============================================================ -->
+  <div class="waSim-screen" id="waSimQuiz4">
+    <div class="waSim-statusbar">
+      <span>09:42</span>
+      <span class="waSim-sb-right"><span>📶</span><span>📡</span><span>🔋 78%</span></span>
+    </div>
+    <div class="waSimQuiz4-wrap" id="waSimQuiz4Wrap"></div>
+  </div>
+
+</div>
+
+<!-- ============ BADGES OVERLAY ============ -->
+<div class="overlay" id="badgesOverlay">
+  <div class="overlay-panel">
+    <div class="overlay-head">
+      <div><div class="oh-title">🏅 Your Badges</div><div class="oh-sub">EARNED THROUGH GAMEPLAY</div></div>
+      <button class="overlay-close" data-close="badgesOverlay">✕</button>
+    </div>
+    <div class="overlay-body"><div class="badge-grid" id="badgeGrid"></div></div>
+  </div>
+</div>
+
+<!-- ============ ACHIEVEMENTS OVERLAY ============ -->
+<div class="overlay" id="achOverlay">
+  <div class="overlay-panel">
+    <div class="overlay-head">
+      <div><div class="oh-title">🏆 Achievements</div><div class="oh-sub">MILESTONES</div></div>
+      <button class="overlay-close" data-close="achOverlay">✕</button>
+    </div>
+    <div class="overlay-body" id="achList"></div>
+  </div>
+</div>
+
+<!-- ============ LEADERBOARD OVERLAY ============ -->
+<div class="overlay" id="lbOverlay">
+  <div class="overlay-panel">
+    <div class="overlay-head">
+      <div><div class="oh-title">📊 Leaderboard</div><div class="oh-sub">LOCAL SCORES (THIS DEVICE)</div></div>
+      <button class="overlay-close" data-close="lbOverlay">✕</button>
+    </div>
+    <div class="overlay-body" id="lbList"></div>
+  </div>
+</div>
+
+<!-- ============ DAILY REWARD OVERLAY ============ -->
+<div class="overlay" id="dailyOverlay">
+  <div class="overlay-panel">
+    <div class="overlay-head">
+      <div><div class="oh-title">🎁 Daily Reward</div><div class="oh-sub">COME BACK EVERY DAY</div></div>
+      <button class="overlay-close" data-close="dailyOverlay">✕</button>
+    </div>
+    <div class="overlay-body">
+      <div class="daily-grid" id="dailyGrid"></div>
+      <button class="claim-btn" id="claimBtn">Claim today's reward</button>
+      <p class="small-muted" style="margin-top:12px;">Streak resets if you skip a day. Rewards grow as your streak grows.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CERTIFICATE OVERLAY ============ -->
+<div class="overlay" id="certOverlay">
+  <div class="overlay-panel">
+    <div class="overlay-head">
+      <div><div class="oh-title">🎓 Your Certificate</div><div class="oh-sub">SCAM AWARENESS CHAMPION</div></div>
+      <button class="overlay-close" data-close="certOverlay">✕</button>
+    </div>
+    <div class="overlay-body" id="certBody"></div>
+  </div>
+</div>
+
+<!-- ============ LEVEL UP OVERLAY ============ -->
+<div class="overlay" id="levelOverlay">
+  <div class="overlay-panel">
+    <div class="overlay-head">
+      <div><div class="oh-title">🎉 Level Up</div><div class="oh-sub">PROGRESS</div></div>
+      <button class="overlay-close" data-close="levelOverlay">✕</button>
+    </div>
+    <div class="overlay-body">
+      <div class="levelup-panel">
+        <div class="levelup-badge" id="levelUpIcon">⭐</div>
+        <h2 id="levelUpTitle">Level 2 — Aware Citizen</h2>
+        <p id="levelUpDesc">You're getting sharper at spotting scams.</p>
+        <button class="sim-next-btn" data-close="levelOverlay">Keep going</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAME PROMPT OVERLAY ============ -->
+<div class="overlay" id="nameOverlay">
+  <div class="overlay-panel">
+    <div class="overlay-head">
+      <div><div class="oh-title">👋 Welcome, Agent</div><div class="oh-sub">SET UP YOUR PROFILE</div></div>
+    </div>
+    <div class="overlay-body">
+      <p class="small-muted" style="margin-bottom:12px;">Enter a name for your leaderboard entry and certificate. You can change this later.</p>
+      <input class="name-input" id="nameInput" maxlength="24" placeholder="e.g. Ayush" />
+      <button class="sim-next-btn" id="nameSaveBtn">Start training</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ UNLOCK CONFIRM OVERLAY ============ -->
+<div class="overlay" id="unlockOverlay">
+  <div class="overlay-panel" style="max-width:380px;">
+    <div class="overlay-head">
+      <div><div class="oh-title">🔓 Unlock Scenario</div></div>
+      <button class="overlay-close" data-close="unlockOverlay">✕</button>
+    </div>
+    <div class="overlay-body">
+      <div class="unlock-confirm">
+        <div class="uc-icon" id="unlockIcon">🔐</div>
+        <h3 id="unlockName" style="margin-bottom:8px;">OTP Fraud</h3>
+        <p class="small-muted" id="unlockDesc">Unlock this scenario to start the simulation.</p>
+        <div class="uc-row">
+          <button class="uc-btn cancel" data-close="unlockOverlay">Cancel</button>
+          <button class="uc-btn buy" id="unlockBuyBtn">Unlock for <span id="unlockCost">50</span> 🪙</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- =========================
+     INVESTMENT SCAM MODULE — Telegram Immersive
+========================= -->
+
+<div id="tradeSim-root">
+  <div id="tradeSim-container">
+
+    <!-- Status Bar -->
+    <div class="tradeSim-statusbar">
+      <span class="tradeSim-sb-time">9:41</span>
+      <div class="tradeSim-sb-icons">
+        <span>📶</span>
+        <span class="tradeSim-sb-5g">5G</span>
+        <span>🔋</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="tradeSim-header">
+      <button class="tradeSim-backBtn" id="tradeSim-closeBtn" aria-label="Back">←</button>
+      <div class="tradeSim-groupAvatar">
+        <span class="tradeSim-avatarGlyph">📈</span>
+        <span class="tradeSim-avatarRing"></span>
+      </div>
+      <div class="tradeSim-groupInfo">
+        <div class="tradeSim-groupName">STOCK MARKET VIP <span class="tradeSim-verified">✓</span></div>
+        <div class="tradeSim-groupSub">
+          <span id="tradeSim-memberCount">7,512</span> subscribers ·
+          <span class="tradeSim-onlineDot"></span>
+          <span id="tradeSim-onlineCount">284</span> online
+        </div>
+      </div>
+      <div class="tradeSim-headerIcons">
+        <span class="tradeSim-headIc" title="Search">🔍</span>
+        <span class="tradeSim-headIc" title="Call">📞</span>
+        <span class="tradeSim-headIc" title="Menu">⋮</span>
+      </div>
+    </div>
+
+    <!-- Pinned Bar -->
+    <div class="tradeSim-pinned" id="tradeSim-pinned">
+      <div class="tradeSim-pinBar"></div>
+      <div class="tradeSim-pinBody">
+        <div class="tradeSim-pinTitle">📌 Pinned Message</div>
+        <div class="tradeSim-pinText" id="tradeSim-pinnedText">Today's Guaranteed Profit Opportunity — VIP signal in <b>30 min</b> 🚀</div>
+      </div>
+    </div>
+
+    <!-- Join overlay (first screen) -->
+    <div class="tradeSim-joinOverlay" id="tradeSim-joinOverlay">
+      <div class="tradeSim-joinCard">
+        <div class="tradeSim-joinHero">📈</div>
+        <h2>STOCK MARKET VIP</h2>
+        <p class="tradeSim-joinMeta">Private channel · 7,512 subscribers</p>
+        <p class="tradeSim-joinDesc">
+          🔥 Daily 99.8% accurate calls<br>
+          💰 Guaranteed profits in 1 hour<br>
+          👑 Minimum ₹2,000 — Maximum ₹1,00,000
+        </p>
+        <button id="tradeSim-joinBtn" class="tradeSimJoinBtn">JOIN GROUP</button>
+        <p class="tradeSim-joinNote">By joining you agree to receive trading signals.</p>
+      </div>
+    </div>
+
+    <!-- Chat body -->
+    <div class="tradeSim-body" id="tradeSim-body"></div>
+
+    <!-- Composer (decorative) -->
+    <div class="tradeSim-composer">
+      <span class="tradeSim-compIc">😊</span>
+      <div class="tradeSim-compInput">Message</div>
+      <span class="tradeSim-compIc">📎</span>
+      <span class="tradeSim-compIc tradeSim-compMic">🎤</span>
+    </div>
+
+  </div>
+
+  <!-- Floating join notifications -->
+  <div class="tradeSim-joinToasts" id="tradeSim-joinToasts"></div>
+
+  <!-- Red flag reveal overlay -->
+  <div id="tradeSim-revealOverlay" class="tradeSimReveal">
+    <div class="tradeSimRevealCard">
+      <div class="tradeSimRevealHeader">
+        <div class="tradeSimRevealIcon">🚨</div>
+        <div>
+          <h2>Scam Anatomy Exposed</h2>
+          <p>Here's exactly how this group manipulated you.</p>
+        </div>
+      </div>
+      <ul id="tradeSim-flagList" class="tradeSim-flagList"></ul>
+      <button id="tradeSim-revealContinue" class="tradeSim-revealBtn">Continue to Quiz →</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="confettiLayer"></div>
+
+<script src="js/config.js"></script>
+<script src="data/scenarios.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+<script src="js/roleplay.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/trade-sim.js"></script>
+<script src="js/hud.js"></script>
+</body>
+</html>

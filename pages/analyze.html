@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyze — Scam Shield</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/analyze.css"><link rel="stylesheet" href="../css/responsive.css"></head>
+<body class="sub"><nav class="topnav" aria-label="Main"><a class="brand" href="../index.html">🛡️ SCAM SHIELD</a><a href="../index.html">Dashboard</a><a href="analyze.html" class=active>Analyze</a><a href="learn.html">Learn</a><a href="roleplay.html">Roleplay</a><a href="history.html">History</a><a href="help.html">Help &amp; Safety</a></nav>
+<main class="container"><h1>Analyze a suspicious item</h1><p class="mut">Check a message, link, email or screenshot with AI plus local rules. Text you submit is sent to this app's server and to the Groq AI service for analysis (do not paste passwords or card numbers). Screenshots are read in your browser; only the extracted text is sent.</p>
+<form id="analyzeForm" class="card" novalidate>
+<div class="tabs" role="tablist"><button type="button" class="tab active" data-mode="message">Message</button><button type="button" class="tab" data-mode="url">URL</button><button type="button" class="tab" data-mode="email">Email</button><button type="button" class="tab" data-mode="screenshot">Screenshot</button></div>
+<textarea id="inputText" rows="8" aria-label="Content to analyze" placeholder="Paste the suspicious SMS / WhatsApp / chat message…"></textarea>
+<div id="shotBox" class="hidden"><input type="file" id="shot" accept="image/*"><p class="mut">Text is read with OCR (Tesseract.js, loaded from a CDN on first use; needs internet).</p></div>
+<div class="row"><button class="btn" id="go" type="submit">Analyze</button><button class="btn ghost" id="clearBtn" type="button">Clear</button><span id="status" class="mut" role="status"></span></div>
+<div class="err" id="err" role="alert"></div></form>
+<section id="result" class="card hidden" aria-live="polite"></section>
+<p class="disclaimer">Results are AI-generated and combined with simple local rules. They can be wrong: they can miss scams and flag genuine messages. Links are never opened or verified live. Never treat a "Low" result as a guarantee.</p></main><script src="../js/config.js"></script><script src="../js/history.js"></script><script src="../js/analyze.js"></script></body></html>

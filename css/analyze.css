@@ -1,0 +1,47 @@
+/* Shared styles for sub-pages (analyze, history, help, learn, roleplay) */
+:root{--bg:#050b18;--panel:rgba(14,26,48,.78);--line:rgba(0,245,255,.22);--txt:#e6f1ff;--mut:#8fa3c0;--cy:#00f5ff;--ok:#00ffc8;--warn:#ffb84d;--bad:#ff4d5e}
+*{box-sizing:border-box}
+body.sub{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#0d2447,#050b18);color:var(--txt);font-family:'Archivo',system-ui,sans-serif;min-height:100vh;line-height:1.55}
+.topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:rgba(5,11,24,.9);position:sticky;top:0;z-index:5}
+.topnav .brand{font-family:'Archivo Black',sans-serif;color:var(--cy);margin-right:auto;text-decoration:none;letter-spacing:.04em}
+.topnav a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:.9rem}
+.topnav a:hover,.topnav a.active{color:var(--cy);background:rgba(0,245,255,.08)}
+.container{max-width:920px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;backdrop-filter:blur(8px)}
+h1{font-family:'Archivo Black',sans-serif;margin:.2em 0}h2,h3{margin:.2em 0 .5em}
+.mut{color:var(--mut);font-size:.9rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{background:transparent;color:var(--mut);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
+.tab.active{color:#001018;background:var(--cy);border-color:var(--cy)}
+textarea,input[type=text],input[type=file]{width:100%;background:#07142b;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:150px;resize:vertical}
+.btn{background:var(--cy);color:#001018;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cy);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.err{color:var(--bad);margin-top:8px;min-height:1.2em}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--cy);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.score .num{font-family:'Archivo Black',sans-serif;font-size:3rem}
+.pill{padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem}
+.lvl-low{color:var(--ok)}.lvl-medium{color:var(--warn)}.lvl-high{color:var(--bad)}
+.pill.low{background:rgba(0,255,200,.15);color:var(--ok)}.pill.medium{background:rgba(255,184,77,.15);color:var(--warn)}.pill.high{background:rgba(255,77,94,.15);color:var(--bad)}
+.meter{height:10px;background:#0a1a33;border-radius:99px;overflow:hidden;flex:1;min-width:160px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad));transition:width .5s}
+ul.flags{padding-left:18px}ul.flags li{margin:6px 0}
+.disclaimer{border-left:3px solid var(--warn);padding:8px 12px;color:var(--mut);font-size:.85rem;margin-top:12px}
+.hist-item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.hist-item .snip{color:var(--mut);font-size:.85rem;word-break:break-word}
+details{margin:8px 0}summary{cursor:pointer;color:var(--cy)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.hidden{display:none!important}
+.soc-nav-item{text-decoration:none;color:inherit}
+@media(max-width:600px){.score .num{font-size:2.3rem}.hist-item{grid-template-columns:1fr}}
+
+.engine{padding:8px 12px;border-radius:10px;font-size:.88rem;margin:0 0 12px}
+.engine.ai{background:rgba(0,245,255,.08);border:1px solid var(--line)}
+.engine.rules{background:rgba(255,184,77,.08);border:1px solid rgba(255,184,77,.35)}
+.tag{font-size:.7rem;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--cy)}
+.tag.rules{color:var(--mut)}
+.pill.cat{background:rgba(255,255,255,.08);color:var(--txt)}
